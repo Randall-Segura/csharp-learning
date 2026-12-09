@@ -135,15 +135,15 @@ class Program
         //  is typed on the same line.)
         // ---------------------------------------------------------------------
 
-        //Console.Write("Name: ");
-        //string? name = Console.ReadLine();
-        //Console.Write("Birth year: ");
-        //string? birthYearText = Console.ReadLine();
+        Console.Write("Name: ");
+        string? name = Console.ReadLine();
+        Console.Write("Birth year: ");
+        string? birthYearText = Console.ReadLine();
 
-        //int birthYear = int.Parse(birthYearText);
+        int birthYear = int.Parse(birthYearText);
 
-        //int age = 2026 - birthYear;
-        //Console.WriteLine($"Hi {name}, you turn {age} in 2026.");
+        int age = 2026 - birthYear;
+        Console.WriteLine($"Hi {name}, you turn {age} in 2026.");
 
 
 
