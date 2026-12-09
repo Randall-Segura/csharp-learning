@@ -122,7 +122,7 @@ namespace Lesson01_Basics
             Console.WriteLine($"Division: {a / b}");
             Console.WriteLine($"Remainder: {a % b}");
             Console.WriteLine($"Real division: {(double)a / b}");
-            Console.WriteLine($"Sum: {a + b} "  );
+            
 
 
             // ---------------------------------------------------------------------
@@ -140,7 +140,7 @@ namespace Lesson01_Basics
             int counter = 0;
             counter = counter + 1;
             counter += 5;
-            counter ++;
+            counter++;
             Console.WriteLine($"Counter: {counter}");
 
 
