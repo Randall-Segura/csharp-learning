@@ -4,89 +4,8 @@ namespace Lesson03_ControlFlowAndMethods
     {
         // =====================================================================
         // LESSON 1 - PART 3: Decisions (if, switch), loops and methods
-        // Run from the terminal:  cd Lesson03_ControlFlowAndMethods   then   dotnet run
-        // =====================================================================
-        //
-        // HOW THIS FILE WORKS
-        // Each exercise lives in its own METHOD (a named block of code), e.g.
-        //     static void Exercise1() { ... }
-        // Main calls them by name:  Exercise1();
-        // To run only some exercises, comment out the calls you don't need
-        // inside Main (Ctrl + K, Ctrl + C). No more commenting whole blocks!
-        // You will learn to write your own methods in Exercises 8 and 9.
-        //
-        // QUICK NOTES
-        //
-        // 1) Comparison operators (result is bool):
-        //        ==  equal       !=  not equal
-        //        >   greater     >=  greater or equal
-        //        <   less        <=  less or equal
-        //
-        // 2) Logical operators (combine bools):
-        //        &&  AND -> true only if BOTH are true
-        //        ||  OR  -> true if AT LEAST ONE is true
-        //        !   NOT -> flips true/false
-        //
-        // 3) if / else if / else:
-        //        if (temperature > 30)
-        //        {
-        //            Console.WriteLine("Hot");
-        //        }
-        //        else if (temperature > 20)
-        //        {
-        //            Console.WriteLine("Nice");
-        //        }
-        //        else
-        //        {
-        //            Console.WriteLine("Cold");
-        //        }
-        //    Only the FIRST true condition runs. Order matters.
-        //
-        // 4) switch -> pick one option from many exact values:
-        //        switch (option)
-        //        {
-        //            case 1:
-        //                Console.WriteLine("One");
-        //                break;
-        //            default:
-        //                Console.WriteLine("Other");
-        //                break;
-        //        }
-        //    Every case MUST end with break.
-        //
-        // 5) Loops:
-        //        for (int i = 1; i <= 5; i++)   -> repeat a KNOWN number of times
-        //        {
-        //            Console.WriteLine(i);
-        //        }
-        //
-        //        while (condition)              -> repeat WHILE something is true
-        //        {
-        //            ...                        (make sure it eventually becomes false!)
-        //        }
-        //
-        // 6) Safe conversion with TryParse (no crash with "abc"):
-        //        if (int.TryParse(text, out int number))
-        //        {
-        //            // it worked: use number
-        //        }
-        //        else
-        //        {
-        //            // it was not a valid number
-        //        }
-        //    TryParse returns true/false and puts the result in "number".
-        //
-        // 7) Methods:
-        //        static int Square(int n)       -> returns an int, receives an int
-        //        {
-        //            return n * n;
-        //        }
-        //        static void SayHi()            -> void = returns nothing
-        //        {
-        //            Console.WriteLine("Hi");
-        //        }
-        //    Use it:  int result = Square(4);   // 16
-        //    Method names use PascalCase: Square, SayHi, GetGrade.
+        // Theory: see the chat notes. Each exercise is a method; comment out
+        // the calls in Main that you don't want to run (Ctrl + K, Ctrl + C).
         // =====================================================================
 
         static void Main(string[] args)
@@ -119,6 +38,25 @@ namespace Lesson03_ControlFlowAndMethods
             // (A, C and F). Leave it at 85 when you finish.
             // -----------------------------------------------------------------
 
+            int score = 85;
+
+            if (score >= 90)
+            {
+                Console.WriteLine($"Score {score}: A");
+            }
+            else if (score >= 80)
+            {
+                Console.WriteLine($"Score {score}: B");
+            }
+            else if (score >= 70)
+            {
+                Console.WriteLine($"Score {score}: C");
+            }
+            else
+            {
+                Console.WriteLine($"Score {score}: F");
+            }
+
         }
 
 
@@ -139,6 +77,18 @@ namespace Lesson03_ControlFlowAndMethods
             // Must buy ticket: False
             // -----------------------------------------------------------------
 
+            int age = 20;
+            bool hasTicket = false;
+            bool isVip = true;
+
+            bool canEnter = age >= 18 && (hasTicket || isVip);
+
+            Console.WriteLine($"Can enter: {canEnter}");
+
+            bool hasToBuyTicket = !hasTicket && !isVip;
+
+            Console.WriteLine($"Must buy ticket: {hasToBuyTicket}");
+
         }
 
 
@@ -154,6 +104,37 @@ namespace Lesson03_ControlFlowAndMethods
             // Day 3: Wednesday
             // Test with day = 9 too (Invalid day), then leave it at 3.
             // -----------------------------------------------------------------
+
+            int day = 3;
+
+            switch (day)
+            {
+                case 1:
+                    Console.WriteLine($"Day {day}: Monday");
+                    break;
+                case 2:
+                    Console.WriteLine($"Day {day}: Tuesday");
+                    break;
+                case 3:
+                    Console.WriteLine($"Day {day}: Wednesday");
+                    break;
+                case 4:
+                    Console.WriteLine($"Day {day}: Thursday");
+                    break;
+                case 5:
+                    Console.WriteLine($"Day {day}: Friday");
+                    break;
+                case 6:
+                    Console.WriteLine($"Day {day}: Saturday");
+                    break;
+                case 7:
+                    Console.WriteLine($"Day {day}: Sunday");
+                    break;
+                default:
+                    Console.WriteLine("Invalid day");
+                    break;
+
+            }
 
         }
 
@@ -172,6 +153,18 @@ namespace Lesson03_ControlFlowAndMethods
             // "abc" is not a valid number.
             // -----------------------------------------------------------------
 
+            //Console.Write("Number: ");
+            //string? textNumber = Console.ReadLine();
+
+            //if (int.TryParse(textNumber, out int intNumber))
+            //{
+            //    Console.WriteLine($"Double: {intNumber * 2}");
+            //}
+            //else
+            //{
+            //    Console.WriteLine($"\"{textNumber}\" is not a valid number.");
+            //}
+
         }
 
 
@@ -186,6 +179,12 @@ namespace Lesson03_ControlFlowAndMethods
             // ...
             // 7 x 10 = 70
             // -----------------------------------------------------------------
+
+
+            for (int i = 1; i <= 10; i++)
+            {
+                Console.WriteLine($"7 x {i} = {7 * i}");
+            }
 
         }
 
@@ -206,6 +205,27 @@ namespace Lesson03_ControlFlowAndMethods
             // (You can assume the user always types valid numbers.)
             // -----------------------------------------------------------------
 
+
+
+            //int counter = 0;
+            //int sum = 0;
+
+            //while (true)
+            //{
+            //    Console.Write("Number (0 to stop): ");
+            //    string? input = Console.ReadLine();
+            //    int number = int.Parse(input);
+            //    if (number == 0)
+            //    {
+            //        break;
+            //    }
+
+            //    counter++;
+            //    sum += number;
+
+            //}
+
+            //Console.WriteLine($"You entered {counter} numbers. Sum: {sum}");
         }
 
 
@@ -236,6 +256,26 @@ namespace Lesson03_ControlFlowAndMethods
             // (Hint: remember % from Part 1. And remember: order matters in if.)
             // -----------------------------------------------------------------
 
+            for (int i = 1; i <= 15; i++)
+            {
+                if (i % 3 == 0 && i % 5 == 0)
+                {
+                    Console.WriteLine("FizzBuzz");
+                }
+                else if (i % 3 == 0)
+                {
+                    Console.WriteLine("Fizz");
+                }
+                else if (i % 5 == 0)
+                {
+                    Console.WriteLine("Buzz");
+                }
+                else
+                {
+                    Console.WriteLine(i);
+                }
+            }
+
         }
 
 
@@ -256,6 +296,26 @@ namespace Lesson03_ControlFlowAndMethods
             // (The methods only RETURN values. Printing happens here.)
             // -----------------------------------------------------------------
 
+            Console.WriteLine($"Add(4, 6) = {Add(4,6)}");
+            Console.WriteLine($"IsEven(7) = {IsEven(7)}");
+            Console.WriteLine($"IsEven(10) = {IsEven(10)}");
+            Console.WriteLine(Greet("Ana"));
+
+        }
+
+        static int Add(int a, int b)
+        {
+            return a + b;
+        }
+
+        static bool IsEven(int n)
+        {
+            return n % 2 == 0;
+        }
+
+        static string Greet(string name)
+        {
+            return $"Hi, {name}!";
         }
 
 
@@ -275,6 +335,35 @@ namespace Lesson03_ControlFlowAndMethods
             //  if/else code 4 times? Answer in a comment.)
             // -----------------------------------------------------------------
 
+            // Bonus: A method is better because the grading logic lives in one place (DRY).
+            // If the rules change (e.g. A starts at 93), I change one line instead of four,
+            // and all calls stay consistent. It's also easier to read and to test.
+
+            Console.WriteLine($"95 -> {GetGrade(95)}");
+            Console.WriteLine($"85 -> {GetGrade(85)}");
+            Console.WriteLine($"72 -> {GetGrade(72)}");
+            Console.WriteLine($"40 -> {GetGrade(40)}");
+
+        }
+
+        static string GetGrade(int grade)
+        {
+            if (grade >= 90)
+            {
+                return "A";
+            }
+            else if (grade >= 80)
+            {
+                return "B";
+            }
+            else if (grade >= 70)
+            {
+                return "C";
+            }
+            else
+            {
+                return "F";
+            }
         }
     }
 }
