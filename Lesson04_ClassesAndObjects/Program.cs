@@ -1,3 +1,5 @@
+using System.IO.Pipes;
+
 namespace Lesson04_ClassesAndObjects
 {
     internal class Program
@@ -102,6 +104,21 @@ namespace Lesson04_ClassesAndObjects
             // Why is this error a GOOD thing? Answer in the comment.
             // -----------------------------------------------------------------
 
+
+            BankAccount anaAccount = new BankAccount("Ana");
+            anaAccount.Deposit(100);
+            anaAccount.Deposit(-20);
+            anaAccount.Withdraw(30);
+            anaAccount.Withdraw(500);
+            Console.WriteLine($"{anaAccount.Owner}'s balance: {anaAccount.Balance:F2}");
+            // anaAccount.Balance = 1000000;
+            // anaAccount.Balance = 1000000;
+            // Error CS0272: The property 'BankAccount.Balance' cannot be used in this context
+            // because the set accessor is inaccessible.
+            // Why it's good: nobody can change the balance without going through the
+            // validations in Deposit and Withdraw. The compiler catches it before the
+            // program even runs.
+
         }
 
 
@@ -122,6 +139,11 @@ namespace Lesson04_ClassesAndObjects
             // Price cannot be negative.
             // Mouse: 15,00
             // -----------------------------------------------------------------
+
+            Product mouse = new Product("Mouse");
+            mouse.Price = 15;
+            mouse.Price = -5;
+            Console.WriteLine($"{mouse.Name}: {mouse.Price:F2}");
 
         }
 
