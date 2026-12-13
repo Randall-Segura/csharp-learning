@@ -16,6 +16,13 @@ namespace Lesson04_ClassesAndObjects
             Exercise3();
             Exercise4();
             Exercise5();
+
+            // Extra practice
+            Exercise6();
+            Exercise7();
+            Exercise8();
+            Exercise9();
+            Exercise10();
         }
 
 
@@ -170,6 +177,114 @@ namespace Lesson04_ClassesAndObjects
             // Philips - Software Intern [Interview]
             // Invalid status: Hired
             // Philips - Software Intern [Interview]
+            // -----------------------------------------------------------------
+
+        }
+
+
+        // =====================================================================
+        // EXTRA PRACTICE - Classes, constructors, properties and methods
+        // Remember: one class per file.
+        // =====================================================================
+
+        static void Exercise6()
+        {
+            // -----------------------------------------------------------------
+            // Exercise 6 - Methods that calculate (Rectangle)
+            // Create a class Rectangle with:
+            //   - properties Width and Height (double), set in the constructor
+            //     and never changed after that
+            //   - a method Area() that returns the area
+            //   - a method Perimeter() that returns the perimeter
+            //   - a method IsSquare() that returns true if Width equals Height
+            // Create a 4 x 5 rectangle and a 3 x 3 rectangle and print:
+            // Expected output:
+            // 4x5 -> area: 20, perimeter: 18, square: False
+            // 3x3 -> area: 9, perimeter: 12, square: True
+            // -----------------------------------------------------------------
+
+            Rectangle r1 = new Rectangle(10.02, 20.01);
+            Console.WriteLine(r1.Height);
+
+        }
+
+
+        static void Exercise7()
+        {
+            // -----------------------------------------------------------------
+            // Exercise 7 - Encapsulation (Counter)
+            // Create a class Counter with:
+            //   - a property Value (int): readable from outside, only the class
+            //     can change it. Starts at 0.
+            //   - Increment() -> adds 1
+            //   - Decrement() -> subtracts 1, but Value can never go below 0:
+            //     if it is already 0, print "Counter cannot go below 0."
+            //   - Reset() -> back to 0
+            // Run exactly this sequence:
+            //   Increment, Increment, Increment, Decrement, print Value,
+            //   Reset, Decrement, print Value
+            // Expected output:
+            // Value: 2
+            // Counter cannot go below 0.
+            // Value: 0
+            // -----------------------------------------------------------------
+
+        }
+
+
+        static void Exercise8()
+        {
+            // -----------------------------------------------------------------
+            // Exercise 8 - Full property with validation (Student)
+            // Create a class Student with:
+            //   - a property Name (string), set in the constructor
+            //   - a FULL property Grade (int) with a backing field.
+            //     Only accepts values from 0 to 100. Otherwise print
+            //     "Grade must be between 0 and 100." and keep the old grade.
+            //   - a method HasPassed() that returns true if Grade is 70 or more
+            // Create a student "Ana", set Grade = 85, then try Grade = 120.
+            // Expected output:
+            // Grade must be between 0 and 100.
+            // Ana: 85 - Passed: True
+            // -----------------------------------------------------------------
+
+        }
+
+
+        static void Exercise9()
+        {
+            // -----------------------------------------------------------------
+            // Exercise 9 - Computed property (Temperature)
+            // Create a class Temperature with:
+            //   - a property Celsius (double) with get and set
+            //   - a READ-ONLY property Fahrenheit that is CALCULATED from
+            //     Celsius every time you read it (no backing field, no set).
+            //     Formula: Celsius * 9 / 5 + 32
+            // Create one temperature with Celsius = 25 and print both values.
+            // Then change Celsius to 100 and print both again.
+            // Expected output:
+            // 25,0 C = 77,0 F
+            // 100,0 C = 212,0 F
+            // (Notice: you never assign Fahrenheit, it updates by itself.)
+            // -----------------------------------------------------------------
+
+        }
+
+
+        static void Exercise10()
+        {
+            // -----------------------------------------------------------------
+            // Exercise 10 - Objects inside objects (ShoppingCart)
+            // Create a class ShoppingCart that uses your Product class:
+            //   - a private List<Product> to store the products
+            //   - a method AddProduct(Product product)
+            //   - a property ItemCount (int) that returns how many products
+            //     there are (read-only)
+            //   - a method Total() that returns the sum of all prices (decimal)
+            // Add 3 products: Mouse 15, Keyboard 30, Cable 12,50
+            // Expected output:
+            // Items: 3
+            // Total: 57,50
             // -----------------------------------------------------------------
 
         }
