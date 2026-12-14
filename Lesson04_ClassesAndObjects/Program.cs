@@ -203,8 +203,12 @@ namespace Lesson04_ClassesAndObjects
             // 3x3 -> area: 9, perimeter: 12, square: True
             // -----------------------------------------------------------------
 
-            Rectangle r1 = new Rectangle(10.02, 20.01);
-            Console.WriteLine(r1.Height);
+          Rectangle r1 = new Rectangle(4, 5);
+          Rectangle r2 = new Rectangle(3, 3);
+
+          Console.WriteLine($"{r1.Width}x{r1.Height} -> area: {r1.Area()}, perimeter: {r1.Perimeter()}, square: {r1.IsSquare()}");
+          Console.WriteLine($"{r2.Width}x{r2.Height} -> area: {r2.Area()}, perimeter: {r2.Perimeter()}, square: {r2.IsSquare()}");
+          
 
         }
 
