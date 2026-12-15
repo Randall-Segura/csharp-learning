@@ -9,15 +9,21 @@ namespace Lesson05_CollectionsAndLinq
 
         static void Main(string[] args)
         {
-            Exercise1();
-            Exercise2();
-            Exercise3();
-            Exercise4();
-            Exercise5();
-            Exercise6();
-            Exercise7();
-            Exercise8();
-            Exercise9();
+            // Exercise1();
+            // Exercise2();
+            // Exercise3();
+            // Exercise4();
+            // Exercise5();
+            // Exercise6();
+            // Exercise7();
+            // Exercise8();
+            // Exercise9();
+
+            // Review of Part A (do them without looking at Exercises 1-4)
+            Review1();
+            Review2();
+            Review3();
+            Review4();
         }
 
 
@@ -184,6 +190,205 @@ namespace Lesson05_CollectionsAndLinq
             }
             return false;
             
+        }
+
+
+        // =====================================================================
+        // REVIEW - PART A (collections)
+        // Same ideas as Exercises 1-4, different data. Try them WITHOUT looking
+        // at your old solutions. Only check them if you are stuck.
+        // =====================================================================
+
+        static void Review1()
+        {
+            // -----------------------------------------------------------------
+            // Review 1 - List<string>
+            // Create a List<string> called tools with "Git", "Docker", "Linux".
+            // Then: insert "VS Code" at the BEGINNING of the list (hint: Insert),
+            // and remove "Docker".
+            // Print the count, then every tool NUMBERED starting at 1
+            // (hint: a for loop with the index), then the index of "Linux".
+            // Expected output:
+            // Count: 3
+            // 1. VS Code
+            // 2. Git
+            // 3. Linux
+            // Linux is at index 2
+            // -----------------------------------------------------------------
+
+            List<string> tools = new List<string> { "Git", "Docker", "Linux" };
+
+            tools.Insert(0, "VS Code");
+            tools.Remove("Docker");
+
+            Console.WriteLine($"Count: {tools.Count}");
+
+            for (int i = 0; i < tools.Count; i++)
+            {
+                Console.WriteLine($"{i+1}. {tools[i]}");
+            }
+
+            Console.WriteLine($"Linux is at index {tools.IndexOf("Linux")}");
+
+        }
+
+
+        static void Review2()
+        {
+            // -----------------------------------------------------------------
+            // Review 2 - Looping a List<double> (no LINQ)
+            // List<double> temperatures with: 23.5, 19.0, 27.8, 21.2, 25.5
+            // Using ONE foreach, calculate: the sum, the LOWEST temperature,
+            // and how many days were above 22. Then the average.
+            // Expected output:
+            // Sum: 117,00
+            // Min: 19,00
+            // Average: 23,40
+            // Days above 22: 3
+            // -----------------------------------------------------------------
+
+            List<double> temperatures = new List<double> { 23.5, 19.0, 27.8, 21.2, 25.5 };
+
+            double tempSum = 0;
+            double tempMin = temperatures[0];
+            int above22 = 0;
+
+            foreach(double temperature in temperatures)
+            {
+                tempSum += temperature;
+
+                if (temperature < tempMin)
+                {
+                    tempMin = temperature;
+                }
+
+                if (temperature > 22)
+                {
+                    above22++;
+                }
+            }
+
+            Console.WriteLine($"Sum: {tempSum:F2}");
+            Console.WriteLine($"Min: {tempMin:F2}");
+            Console.WriteLine($"Average: {tempSum / temperatures.Count:F2}");
+            Console.WriteLine($"Days above 22: {above22}");
+
+
+
+        }
+
+
+        static void Review3()
+        {
+            // -----------------------------------------------------------------
+            // Review 3 - Dictionary<char, int>: letter counter
+            // string word = "banana";
+            // Count how many times each LETTER appears (hint: you can foreach
+            // over a string, each element is a char).
+            // Print every letter with its count, then the most frequent letter.
+            // Expected output:
+            // b: 1
+            // a: 3
+            // n: 2
+            // Most frequent: a (3)
+            // -----------------------------------------------------------------
+
+            Dictionary<char, int> letterCounter = new Dictionary<char, int> ();
+            string word = "banana";
+
+            foreach (char letter in word)
+            {
+                if (letterCounter.ContainsKey(letter))
+                {
+                    letterCounter[letter]++;
+                    
+                }
+                else
+                {
+                    letterCounter[letter] = 1;
+                }
+
+            }
+
+            foreach (var item in letterCounter)
+            {
+                Console.WriteLine($"{item.Key}: {item.Value}");
+            }
+
+            char mostRepeated = ' ';
+            int freqCounter = 0;
+
+            foreach (var item in letterCounter)
+            {
+                if (item.Value > freqCounter)
+                {
+                    mostRepeated = item.Key;
+                    freqCounter = item.Value;
+                }
+
+            }
+
+            Console.WriteLine($"Most frequent: {mostRepeated} ({freqCounter})");
+
+
+        }
+
+
+        static void Review4()
+        {
+            // -----------------------------------------------------------------
+            // Review 4 - HashSet<string>
+            // string[] names = { "Ana", "Luis", "Ana", "Sofi", "Luis", "Ana" };
+            // a) Print how many DIFFERENT names there are.
+            //    (hint: a HashSet can be created directly from an array:
+            //     new HashSet<string>(names))
+            // b) Write a method GetDuplicates(string[] names) that returns a
+            //    List<string> with the names that appear more than once, each
+            //    one only ONCE, in the order they were first repeated.
+            //    Use a HashSet to remember the names you have already seen.
+            // Expected output:
+            // Unique names: 3
+            // Duplicates: Ana, Luis
+            // -----------------------------------------------------------------
+
+
+            string[] names = { "Ana", "Luis", "Ana", "Sofi", "Luis", "Ana" };
+            HashSet<string> uniqueNames = new HashSet<string>(names);
+            Console.WriteLine($"Unique names: {uniqueNames.Count}");
+            Console.WriteLine($"Duplicates: {string.Join(", ",GetDuplicates(names))}");
+
+
+        }
+
+        static List<string> GetDuplicates(string[] names)
+        {
+
+            HashSet<string> seen = new HashSet<string>();
+            List<string> duplicateNames = new List<string>();
+            foreach (string name in names)
+            {
+                if (seen.Contains(name))
+                {
+                    if (!duplicateNames.Contains(name))
+                    {
+                        duplicateNames.Add(name);
+
+                    }
+                    
+
+                }
+                else
+                {
+                    seen.Add(name);
+                    
+                }
+
+            }
+
+            return duplicateNames;
+
+            
+
         }
 
 
