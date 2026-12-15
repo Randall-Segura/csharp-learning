@@ -13,17 +13,17 @@ namespace Lesson05_CollectionsAndLinq
             // Exercise2();
             // Exercise3();
             // Exercise4();
-            // Exercise5();
-            // Exercise6();
-            // Exercise7();
-            // Exercise8();
-            // Exercise9();
+            Exercise5();
+            Exercise6();
+            Exercise7();
+            Exercise8();
+            Exercise9();
 
             // Review of Part A (do them without looking at Exercises 1-4)
-            Review1();
-            Review2();
-            Review3();
-            Review4();
+            //Review1();
+            //Review2();
+            //Review3();
+            //Review4();
         }
 
 
@@ -76,14 +76,14 @@ namespace Lesson05_CollectionsAndLinq
             // Average: 82,00
             // -----------------------------------------------------------------
 
-            List<int> scores = new List<int> {85, 92, 78, 95, 60};
+            List<int> scores = new List<int> { 85, 92, 78, 95, 60 };
             int sum = 0;
             int highestScore = scores[1];
-            
 
-            foreach(int s in scores)
+
+            foreach (int s in scores)
             {
-                sum+=s;
+                sum += s;
 
                 if (s > highestScore)
                 {
@@ -119,13 +119,14 @@ namespace Lesson05_CollectionsAndLinq
             // -----------------------------------------------------------------
 
             string sentence = "the cat and the dog and the bird";
-            string [] words = sentence.Split(' ');
+            string[] words = sentence.Split(' ');
             Dictionary<string, int> wordCounter = new Dictionary<string, int>();
 
-            foreach(string word in words)
+            foreach (string word in words)
             {
-                if (wordCounter.ContainsKey(word)){
-                    wordCounter[word]+=1;
+                if (wordCounter.ContainsKey(word))
+                {
+                    wordCounter[word] += 1;
                 }
                 else
                 {
@@ -133,7 +134,7 @@ namespace Lesson05_CollectionsAndLinq
                 }
             }
 
-            foreach(var item in wordCounter)
+            foreach (var item in wordCounter)
             {
                 Console.WriteLine($"{item.Key}: {item.Value}");
             }
@@ -160,8 +161,8 @@ namespace Lesson05_CollectionsAndLinq
             // (Hint for printing the array: string.Join(", ", nums))
             // -----------------------------------------------------------------
 
-            int[] numbers1 = {1,2,3,1};
-            int[] numbers2 = [1,2,3,4];
+            int[] numbers1 = { 1, 2, 3, 1 };
+            int[] numbers2 = [1, 2, 3, 4];
 
             Console.WriteLine(ContainsDuplicate(numbers1));
             Console.WriteLine($"[1,2,3,4] -> {ContainsDuplicate(numbers2)}");
@@ -173,7 +174,7 @@ namespace Lesson05_CollectionsAndLinq
 
             HashSet<int> seen = new HashSet<int>();
 
-            foreach(int number in numbers)
+            foreach (int number in numbers)
             {
                 if (seen.Contains(number))
                 {
@@ -185,11 +186,11 @@ namespace Lesson05_CollectionsAndLinq
                     seen.Add(number);
                 }
 
-                
-                
+
+
             }
             return false;
-            
+
         }
 
 
@@ -225,7 +226,7 @@ namespace Lesson05_CollectionsAndLinq
 
             for (int i = 0; i < tools.Count; i++)
             {
-                Console.WriteLine($"{i+1}. {tools[i]}");
+                Console.WriteLine($"{i + 1}. {tools[i]}");
             }
 
             Console.WriteLine($"Linux is at index {tools.IndexOf("Linux")}");
@@ -253,7 +254,7 @@ namespace Lesson05_CollectionsAndLinq
             double tempMin = temperatures[0];
             int above22 = 0;
 
-            foreach(double temperature in temperatures)
+            foreach (double temperature in temperatures)
             {
                 tempSum += temperature;
 
@@ -293,7 +294,7 @@ namespace Lesson05_CollectionsAndLinq
             // Most frequent: a (3)
             // -----------------------------------------------------------------
 
-            Dictionary<char, int> letterCounter = new Dictionary<char, int> ();
+            Dictionary<char, int> letterCounter = new Dictionary<char, int>();
             string word = "banana";
 
             foreach (char letter in word)
@@ -301,7 +302,7 @@ namespace Lesson05_CollectionsAndLinq
                 if (letterCounter.ContainsKey(letter))
                 {
                     letterCounter[letter]++;
-                    
+
                 }
                 else
                 {
@@ -355,7 +356,7 @@ namespace Lesson05_CollectionsAndLinq
             string[] names = { "Ana", "Luis", "Ana", "Sofi", "Luis", "Ana" };
             HashSet<string> uniqueNames = new HashSet<string>(names);
             Console.WriteLine($"Unique names: {uniqueNames.Count}");
-            Console.WriteLine($"Duplicates: {string.Join(", ",GetDuplicates(names))}");
+            Console.WriteLine($"Duplicates: {string.Join(", ", GetDuplicates(names))}");
 
 
         }
@@ -374,20 +375,20 @@ namespace Lesson05_CollectionsAndLinq
                         duplicateNames.Add(name);
 
                     }
-                    
+
 
                 }
                 else
                 {
                     seen.Add(name);
-                    
+
                 }
 
             }
 
             return duplicateNames;
 
-            
+
 
         }
 
@@ -411,7 +412,18 @@ namespace Lesson05_CollectionsAndLinq
             // Workday - Data Engineer Intern
             // -----------------------------------------------------------------
 
+            List<Application> applications = GetApplications();
+
+            var rejected = applications.Where(a => a.Status == "Rejected");
+
+            foreach (var a in rejected)
+            {
+                Console.WriteLine($"{a.Company} - {a.Position}");
+            }
+
         }
+
+        
 
 
         static void Exercise6()
