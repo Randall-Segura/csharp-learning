@@ -416,9 +416,9 @@ namespace Lesson05_CollectionsAndLinq
 
             var rejected = applications.Where(a => a.Status == "Rejected");
 
-            foreach (var a in rejected)
+            foreach (var app in rejected)
             {
-                Console.WriteLine($"{a.Company} - {a.Position}");
+                Console.WriteLine($"{app.Company} - {app.Position}");
             }
 
         }
@@ -438,6 +438,17 @@ namespace Lesson05_CollectionsAndLinq
             // IBM - Data Intern (2)
             // -----------------------------------------------------------------
 
+            List<Application> applications = GetApplications();
+
+            var moreApplications = applications
+                .OrderByDescending(a => a.InterviewCount)
+                .Take(3);
+
+            foreach( var app in moreApplications)
+            {
+                Console.WriteLine($"{app.Company} - {app.Position} ({app.InterviewCount})");
+            }
+
         }
 
 
@@ -454,6 +465,19 @@ namespace Lesson05_CollectionsAndLinq
             // Any offer: True
             // Total interviews: 9
             // -----------------------------------------------------------------
+
+
+            List<Application> applications = GetApplications();
+
+            int appliedCount = applications.Count(a => a.Status == "Applied");
+            bool hasOffer = applications.Any(a => a.Status == "Offer");
+            int totalInterviews = applications.Sum(a => a.InterviewCount);
+
+
+
+            Console.WriteLine($"Applied: {appliedCount}");
+            Console.WriteLine($"Any offer: {hasOffer}");
+            Console.WriteLine($"Total interviews: {totalInterviews}");
 
         }
 
