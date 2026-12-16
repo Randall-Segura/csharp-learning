@@ -179,6 +179,14 @@ namespace Lesson04_ClassesAndObjects
             // Philips - Software Intern [Interview]
             // -----------------------------------------------------------------
 
+
+            JobApplication philipsApplication = new JobApplication("Philips", "Software Intern");
+            Console.WriteLine(philipsApplication.Summary());
+            philipsApplication.UpdateStatus("Interview");
+            Console.WriteLine(philipsApplication.Summary());
+            philipsApplication.UpdateStatus("Hired");
+            Console.WriteLine(philipsApplication.Summary());
+
         }
 
 
