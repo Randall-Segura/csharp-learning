@@ -13,17 +13,25 @@ namespace Lesson05_CollectionsAndLinq
             // Exercise2();
             // Exercise3();
             // Exercise4();
-            Exercise5();
-            Exercise6();
-            Exercise7();
-            Exercise8();
-            Exercise9();
+            // Exercise5();
+            // Exercise6();
+            // Exercise7();
+            // Exercise8();
+            // Exercise9();
 
             // Review of Part A (do them without looking at Exercises 1-4)
             //Review1();
             //Review2();
             //Review3();
             //Review4();
+
+            // Review of Part B - LINQ (do them without looking at Exercises 5-9)
+            LinqReview1();
+            LinqReview2();
+            LinqReview3();
+            LinqReview4();
+            LinqReview5();
+            LinqReview6();
         }
 
 
@@ -423,7 +431,7 @@ namespace Lesson05_CollectionsAndLinq
 
         }
 
-        
+
 
 
         static void Exercise6()
@@ -444,7 +452,7 @@ namespace Lesson05_CollectionsAndLinq
                 .OrderByDescending(a => a.InterviewCount)
                 .Take(3);
 
-            foreach( var app in moreApplications)
+            foreach (var app in moreApplications)
             {
                 Console.WriteLine($"{app.Company} - {app.Position} ({app.InterviewCount})");
             }
@@ -500,7 +508,7 @@ namespace Lesson05_CollectionsAndLinq
             var byStatus = applications
                 .GroupBy(a => a.Status)
                 .OrderByDescending(g => g.Count());
-            
+
 
             foreach (var group in byStatus)
             {
@@ -536,6 +544,179 @@ namespace Lesson05_CollectionsAndLinq
 
 
         // =====================================================================
+        // REVIEW - PART B (LINQ)
+        // Same methods as Exercises 5-9, NEW data: a list of video games.
+        // Try them WITHOUT looking at your solutions to Exercises 5-9.
+        // Every exercise starts with: List<Game> games = GetGames();
+        // =====================================================================
+
+        static void LinqReview1()
+        {
+            // -----------------------------------------------------------------
+            // LinqReview1 - Where with two conditions
+            // Show the games that are on "PC" AND cost less than 50.
+            // Expected output:
+            // Neon Strike (40)
+            // Pixel Quest (10)
+            // Iron Legion (45)
+            // -----------------------------------------------------------------
+
+            List<Game> games = GetGames();
+
+            var cheapPcGames = games
+                .Where(g => g.Platform == "PC" && g.Price < 50);
+
+            foreach (var game in cheapPcGames)
+            {
+                Console.WriteLine($"{game.Title} ({game.Price})");
+            }
+
+        }
+
+        static void LinqReview2()
+        {
+            // -----------------------------------------------------------------
+            // LinqReview2 - OrderByDescending + Take
+            // Show the 3 games with the most hours played.
+            // Expected output:
+            // Tiny Farm - 200 h
+            // Pixel Quest - 150 h
+            // Sky Kingdom - 120 h
+            // -----------------------------------------------------------------
+
+            List<Game> games = GetGames();
+
+            var mostPlayedGames = games
+                .OrderByDescending(g => g.HoursPlayed)
+                .Take(3);
+
+            foreach (var game in mostPlayedGames)
+            {
+                Console.WriteLine($"{game.Title} - {game.HoursPlayed} h");
+            }
+
+        }
+
+        static void LinqReview3()
+        {
+            // -----------------------------------------------------------------
+            // LinqReview3 - Count, Any, Sum, Average, Max
+            // Print:
+            //   how many games are "RPG"
+            //   whether ANY game costs more than 65
+            //   the total hours played across all games
+            //   the average hours played (1 decimal)
+            //   the price of the most expensive game
+            // Expected output:
+            // RPG games: 3
+            // Any game over 65: True
+            // Total hours: 850
+            // Average hours: 94,4
+            // Most expensive: 70
+            // -----------------------------------------------------------------
+
+            List<Game> games = GetGames();
+
+
+            int rpgCount = games.Count(g => g.Genre == "RPG");
+            bool anyGameOver65 = games.Any(g => g.Price > 65);
+            int totalHoursPlayed = games.Sum(g => g.HoursPlayed);
+            double avgHoursPlayed = games.Average(g => g.HoursPlayed);
+            decimal mostExpensiveGame = games.Max(g => g.Price);
+
+            Console.WriteLine($"RPG games: {rpgCount}");
+            Console.WriteLine($"Any game over 65: {anyGameOver65}");
+            Console.WriteLine($"Total hours: {totalHoursPlayed}");
+            Console.WriteLine($"Average hours: {avgHoursPlayed:F1}");
+            Console.WriteLine($"Most expensive: {mostExpensiveGame}");
+
+        }
+
+        static void LinqReview4()
+        {
+            // -----------------------------------------------------------------
+            // LinqReview4 - GroupBy + OrderByDescending
+            // Count the games per platform, from most to least.
+            // Careful: the first game in the list is NOT on the platform
+            // with the most games, so the order must come from your code.
+            // Expected output:
+            // PC: 4
+            // PS5: 3
+            // Switch: 2
+            // -----------------------------------------------------------------
+
+            List<Game> games = GetGames();
+
+            var gamesByPlatform = games
+                .GroupBy(game => game.Platform)
+                .OrderByDescending(g => g.Count());
+
+            foreach (var g in gamesByPlatform)
+            {
+                Console.WriteLine($"{g.Key}: {g.Count()}");
+            }
+
+
+
+        }
+
+        static void LinqReview5()
+        {
+            // -----------------------------------------------------------------
+            // LinqReview5 - Where + GroupBy + Where + OrderByDescending
+            // (WHERE + GROUP BY + HAVING + ORDER BY in SQL)
+            // Only consider games that cost 40 or more.
+            // Then show the genres that have AT LEAST 2 of those games,
+            // from most to least.
+            // Expected output:
+            // RPG: 3
+            // Sports: 2
+            // -----------------------------------------------------------------
+
+            List<Game> games = GetGames();
+
+            var genresAtLeast2Games = games
+                .Where(game => game.Price >= 40)
+                .GroupBy(game => game.Genre)
+                .Where(g => g.Count() >= 2)
+                .OrderByDescending(g => g.Count());
+
+            foreach (var g in genresAtLeast2Games)
+            {
+                Console.WriteLine($"{g.Key}: {g.Count()}");
+            }
+
+
+
+        }
+
+        static void LinqReview6()
+        {
+            // -----------------------------------------------------------------
+            // LinqReview6 - Where with OR + OrderBy + Take
+            // Show the 2 cheapest games that are on "Switch" OR "PS5".
+            // Expected output:
+            // Tiny Farm (15)
+            // Last Signal (35)
+            // -----------------------------------------------------------------
+
+            List<Game> games = GetGames();
+
+            var cheapestGames = games
+                .Where(game => game.Platform == "Switch" || game.Platform == "PS5")
+                .OrderBy(game => game.Price)
+                .Take(2);
+
+
+            foreach (var game in cheapestGames)
+            {
+                Console.WriteLine($"{game.Title} ({game.Price})");
+            }
+                
+
+        }
+
+        // =====================================================================
         // DATA (don't change)
         // =====================================================================
 
@@ -552,6 +733,22 @@ namespace Lesson05_CollectionsAndLinq
                 new Application("Workday", "San Jose", "Software Engineer Intern", "Interview", 2),
                 new Application("IBM", "Heredia", "Data Intern", "Offer", 2),
                 new Application("Amazon", "San Jose", "Support Engineer Intern", "Interview", 2),
+            };
+        }
+
+        static List<Game> GetGames()
+        {
+            return new List<Game>
+            {
+                new Game("Goal Rush", "Sports", "PS5", 70m, 45),
+                new Game("Sky Kingdom", "RPG", "PC", 60m, 120),
+                new Game("Tiny Farm", "Indie", "Switch", 15m, 200),
+                new Game("Neon Strike", "Shooter", "PC", 40m, 80),
+                new Game("Shadow Realm", "RPG", "PS5", 50m, 95),
+                new Game("Speed Kart", "Sports", "Switch", 55m, 30),
+                new Game("Pixel Quest", "Indie", "PC", 10m, 150),
+                new Game("Last Signal", "Shooter", "PS5", 35m, 60),
+                new Game("Iron Legion", "RPG", "PC", 45m, 70),
             };
         }
     }
