@@ -495,6 +495,18 @@ namespace Lesson05_CollectionsAndLinq
             // Offer: 1
             // -----------------------------------------------------------------
 
+            List<Application> applications = GetApplications();
+
+            var byStatus = applications
+                .GroupBy(a => a.Status)
+                .OrderByDescending(g => g.Count());
+            
+
+            foreach (var group in byStatus)
+            {
+                Console.WriteLine($"{group.Key}: {group.Count()}");
+            }
+
         }
 
 
@@ -508,6 +520,17 @@ namespace Lesson05_CollectionsAndLinq
             // Heredia: 4
             // San Jose: 4
             // -----------------------------------------------------------------
+
+            List<Application> applications = GetApplications();
+
+            var citiesWithMoreThanTwo = applications
+                .GroupBy(a => a.City)
+                .Where(g => g.Count() > 2);
+
+            foreach (var group in citiesWithMoreThanTwo)
+            {
+                Console.WriteLine($"{group.Key}: {group.Count()}");
+            }
 
         }
 
