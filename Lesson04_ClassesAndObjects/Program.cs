@@ -241,6 +241,17 @@ namespace Lesson04_ClassesAndObjects
             // Value: 0
             // -----------------------------------------------------------------
 
+
+            Counter counter1 = new Counter();
+            counter1.Increment();
+            counter1.Increment();
+            counter1.Increment();
+            counter1.Decrement();
+            Console.WriteLine($"Value: {counter1.Value}");
+            counter1.Reset();
+            counter1.Decrement();
+            Console.WriteLine($"Value: {counter1.Value}");
+
         }
 
 
@@ -259,6 +270,11 @@ namespace Lesson04_ClassesAndObjects
             // Grade must be between 0 and 100.
             // Ana: 85 - Passed: True
             // -----------------------------------------------------------------
+
+            Student ana = new Student("Ana");
+            ana.Grade = 85;
+            ana.Grade = 120;
+            Console.WriteLine($"{ana.Name}: {ana.Grade} - Passed: {ana.HasPassed()}");
 
         }
 

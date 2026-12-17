@@ -16,7 +16,7 @@
         }
 
 
-        public void UpdateStatus(string newStatus )
+        public void UpdateStatus(string newStatus)
         {
             if (AllowedStatuses.Contains(newStatus))
             {
