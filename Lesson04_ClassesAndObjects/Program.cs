@@ -296,6 +296,12 @@ namespace Lesson04_ClassesAndObjects
             // (Notice: you never assign Fahrenheit, it updates by itself.)
             // -----------------------------------------------------------------
 
+            Temperature temperature = new Temperature();
+            temperature.Celsius = 25;
+            Console.WriteLine($"{temperature.Celsius:F1} C = {temperature.Fahrenheit:F1} F");
+            temperature.Celsius = 100;
+            Console.WriteLine($"{temperature.Celsius:F1} C = {temperature.Fahrenheit:F1} F");
+
         }
 
 
