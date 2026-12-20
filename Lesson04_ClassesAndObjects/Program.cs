@@ -23,6 +23,10 @@ namespace Lesson04_ClassesAndObjects
             Exercise8();
             Exercise9();
             Exercise10();
+
+            // OOP review
+            OopReview1();
+            OopReview2();
         }
 
 
@@ -337,6 +341,93 @@ namespace Lesson04_ClassesAndObjects
 
             Console.WriteLine($"Items: {cart.ItemCount}");
             Console.WriteLine($"Total: {cart.Total():F2}");
+
+        }
+
+        // =====================================================================
+        // OOP REVIEW - Everything together (no new topics)
+        // Theme: a water monitor for the dogs.
+        // =====================================================================
+
+        static void OopReview1()
+        {
+            // -----------------------------------------------------------------
+            // OOP Review 1 - WaterBowl
+            // Create a class WaterBowl (WaterBowl.cs) with:
+            //   - properties Location (string) and CapacityMl (int), set in the
+            //     constructor and never changed after that
+            //   - a property CurrentMl (int): readable from outside, only the
+            //     class can change it. Starts at 0.
+            //   - a COMPUTED property LevelPercent (double): how full the bowl
+            //     is, from 0 to 100 (careful with integer division!)
+            //   - a COMPUTED property NeedsRefill (bool): true if LevelPercent
+            //     is less than 25
+            //   - a method Fill(int ml):
+            //       if ml <= 0 print "Amount must be positive."
+            //       if it does not fit, leave the bowl at its full capacity
+            //       and print "Bowl is full."
+            //       otherwise add it
+            //   - a method Drink(int ml):
+            //       if ml > CurrentMl print "Not enough water."
+            //       otherwise subtract it
+            //   - a method Status() that RETURNS the text shown below
+            // Here run exactly this sequence:
+            //   create the bowl "Kitchen" with capacity 2000
+            //   Fill(1500), Drink(300), Fill(-50), print Status()
+            //   Drink(5000), Drink(900), print Status()
+            //   Fill(9000), print Status()
+            // Expected output:
+            // Amount must be positive.
+            // Kitchen: 1200/2000 ml (60%) - Refill: False
+            // Not enough water.
+            // Kitchen: 300/2000 ml (15%) - Refill: True
+            // Bowl is full.
+            // Kitchen: 2000/2000 ml (100%) - Refill: False
+            //
+            // Bonus: what happens if you call Drink(-500)? Fix it.
+            // Does one of your older classes have the same bug?
+            // -----------------------------------------------------------------
+
+            WaterBowl Kitchen = new WaterBowl("Kitchen", 2000);
+            Kitchen.Fill(1500);
+            Kitchen.Drink(300);
+            Kitchen.Fill(-50);
+            Console.WriteLine(Kitchen.Status());
+            Kitchen.Drink(5000);
+            Kitchen.Drink(900);
+            Console.WriteLine(Kitchen.Status());
+            Kitchen.Fill(9000);
+            Console.WriteLine(Kitchen.Status());
+
+            
+
+
+        }
+
+
+        static void OopReview2()
+        {
+            // -----------------------------------------------------------------
+            // OOP Review 2 - BowlMonitor (objects inside objects + LINQ)
+            // Create a class BowlMonitor (BowlMonitor.cs) that uses WaterBowl:
+            //   - a private List<WaterBowl> to store the bowls
+            //   - a method AddBowl(WaterBowl bowl)
+            //   - a read-only property BowlCount (int)
+            //   - a method TotalWater() that returns the sum of CurrentMl (int)
+            //   - a method BowlsToRefill() that returns a List<WaterBowl> with
+            //     only the bowls that need a refill
+            // Here create 3 bowls, fill them and add them to the monitor:
+            //   Kitchen: capacity 2000, filled with 300
+            //   Garden:  capacity 3000, filled with 2400
+            //   Garage:  capacity 1000, filled with 200
+            // Expected output:
+            // Bowls: 3
+            // Total water: 2900 ml
+            // Bowls to refill: 2
+            // - Kitchen (15%)
+            // - Garage (20%)
+            // -----------------------------------------------------------------
+
 
         }
     }
