@@ -321,6 +321,23 @@ namespace Lesson04_ClassesAndObjects
             // Total: 57,50
             // -----------------------------------------------------------------
 
+            ShoppingCart cart = new ShoppingCart();
+
+            Product mouse = new Product("Mouse");
+            mouse.Price = 15;
+            Product keyboard = new Product("Keyboard");
+            keyboard.Price = 30;
+            Product cable = new Product("Cable");
+            cable.Price = 12.50m;
+            cart.AddProduct(mouse);
+            cart.AddProduct(keyboard);
+            cart.AddProduct(cable);
+
+           
+
+            Console.WriteLine($"Items: {cart.ItemCount}");
+            Console.WriteLine($"Total: {cart.Total():F2}");
+
         }
     }
 }
