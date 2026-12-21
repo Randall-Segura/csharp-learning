@@ -33,7 +33,11 @@ namespace Lesson04_ClassesAndObjects
 
         public void Withdraw(decimal amount)
         {
-            if (amount > Balance)
+            if (amount <= 0)
+            {
+                Console.WriteLine("Withdrawal must be positive.");
+            }
+            else if (amount > Balance)
             {
                 Console.WriteLine("Insufficient funds.");
             }

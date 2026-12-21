@@ -46,7 +46,11 @@ namespace Lesson04_ClassesAndObjects
 
         public void Drink(int ml)
         {
-            if (ml > CurrentMl)
+            if (ml <= 0)
+            {
+                Console.WriteLine("Amount must be positive.");
+            }
+            else if (ml > CurrentMl)
             {
                 Console.WriteLine("Not enough water.");
             }
