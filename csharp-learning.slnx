@@ -4,4 +4,5 @@
   <Project Path="Lesson03_ControlFlowAndMethods/Lesson03_ControlFlowAndMethods.csproj" Id="5a30af99-d121-422a-b87c-f8761ea7ac83" />
   <Project Path="Lesson04_ClassesAndObjects/Lesson04_ClassesAndObjects.csproj" Id="75683398-f4fd-42ca-8aab-fdcef9f2026c" />
   <Project Path="Lesson05_CollectionsAndLinq/Lesson05_CollectionsAndLinq.csproj" Id="27240ecc-b26a-45d2-ad35-d87039103805" />
+  <Project Path="Lesson06_FirstApi/Lesson06_FirstApi.csproj" Id="8e7ce000-b41d-4e94-8247-2a1708a64b39" />
 </Solution>
