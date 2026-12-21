@@ -428,6 +428,31 @@ namespace Lesson04_ClassesAndObjects
             // - Garage (20%)
             // -----------------------------------------------------------------
 
+            WaterBowl kitchen = new WaterBowl("Kitchen", 2000);
+            kitchen.Fill(300);
+            WaterBowl garden = new WaterBowl("Garden", 3000);
+            garden.Fill(2400);
+            WaterBowl garage = new WaterBowl("Garage", 1000);
+            garage.Fill(200);
+
+            BowlMonitor monitor = new BowlMonitor();
+            monitor.AddBowl(kitchen);
+            monitor.AddBowl(garden);
+            monitor.AddBowl(garage);
+
+            Console.WriteLine($"Bowls: {monitor.BowlCount}");
+            Console.WriteLine($"Total water: {monitor.TotalWater()} ml");
+
+            List<WaterBowl> bowlsToRefill = monitor.BowlsToRefill();
+            Console.WriteLine($"Bowls to refill: {bowlsToRefill.Count}");
+
+            foreach(WaterBowl bowl in bowlsToRefill)
+            {
+                Console.WriteLine($"- {bowl.Location} ({bowl.LevelPercent:F0}%)");
+            }
+            
+       
+
 
         }
     }
