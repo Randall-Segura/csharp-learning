@@ -1,11 +1,71 @@
-@Lesson06_FirstApi_HostAddress = http://localhost:5266
+@Lesson06_FirstApi_HostAddress = https://localhost:7152
 
-GET {{Lesson06_FirstApi_HostAddress}}/openapi/v1.json
-Accept: application/json
+# =====================================================================
+# EXERCISE REQUESTS (8 to 11)
+# =====================================================================
+
+### All the bowls
+GET {{Lesson06_FirstApi_HostAddress}}/bowls
+
+### 8 - Create a bowl (201)
+POST {{Lesson06_FirstApi_HostAddress}}/bowls
+Content-Type: application/json
+
+{
+  "location": "Bedroom",
+  "capacityMl": 1500
+}
+
+### 9a - Empty location (400)
+POST {{Lesson06_FirstApi_HostAddress}}/bowls
+Content-Type: application/json
+
+{
+  "location": "",
+  "capacityMl": 1500
+}
+
+### 9b - Bad capacity (400)
+POST {{Lesson06_FirstApi_HostAddress}}/bowls
+Content-Type: application/json
+
+{
+  "location": "Patio",
+  "capacityMl": 0
+}
+
+### 9c - Already exists (409)
+POST {{Lesson06_FirstApi_HostAddress}}/bowls
+Content-Type: application/json
+
+{
+  "location": "kitchen",
+  "capacityMl": 1500
+}
+
+### 10a - Fill Kitchen with 500 (200)
+PUT {{Lesson06_FirstApi_HostAddress}}/bowls/Kitchen/fill?ml=500
+
+### 10b - Bowl that does not exist (404)
+PUT {{Lesson06_FirstApi_HostAddress}}/bowls/Nowhere/fill?ml=500
+
+### 10c - Bad amount (400)
+PUT {{Lesson06_FirstApi_HostAddress}}/bowls/Kitchen/fill?ml=-5
+
+### 11 - Delete Garage (204, then 404)
+DELETE {{Lesson06_FirstApi_HostAddress}}/bowls/Garage
 
 ###
+# =====================================================================
+# MY REQUESTS - written by me to practice
+# Start each one with "### title"
+# =====================================================================
 
-GET {{Lesson06_FirstApi_HostAddress}}/weatherforecast/
-Accept: application/json
+### Create a balcony
+POST {{Lesson06_FirstApi_HostAddress}}/bowls
+Content-Type: application/json
 
-###
+{
+  "location" : "balcony",
+  "capacityMl" : 800
+}

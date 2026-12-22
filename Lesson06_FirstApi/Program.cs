@@ -193,6 +193,80 @@ app.MapGet("/bowls/{location}", (string location) =>
 
 
 
+// =====================================================================
+// PART 2 - Sending data: POST, PUT and DELETE
+// The browser address bar can only send GET. Test these with the file
+// Lesson06_FirstApi.http (run the API first, then click "Send request").
+// =====================================================================
+
+// ---------------------------------------------------------------------
+// Exercise 8 - POST: create a bowl
+// Create a record CreateBowlRequest (CreateBowlRequest.cs) with:
+//   Location (string) and CapacityMl (int)
+// Create a POST endpoint at "/bowls" that receives a CreateBowlRequest,
+// creates a WaterBowl with that data, adds it to the bowls list and
+// returns 201 Created with the new bowl.
+// Test: request "8" in the .http file
+// Expected: 201 Created
+// {"location":"Bedroom","capacityMl":1500,"currentMl":0,"levelPercent":0,"needsRefill":true}
+// Then open /bowls in the browser: how many bowls are there now?
+// Restart the API and open /bowls again. What happened? Why?
+// ---------------------------------------------------------------------
+
+
+app.MapPost("/bowls",(CreateBowlRequest request) =>
+{
+    WaterBowl bowl = new WaterBowl(request.Location, request.CapacityMl);
+    bowls.Add(bowl);
+    return Results.Created($"/bowls/{bowl.Location}",bowl);
+});
+
+// After a restart the new bowls are gone: the list lives in the API's memory,
+// so it is created again with the 3 initial bowls every time the API starts.
+
+
+
+
+// ---------------------------------------------------------------------
+// Exercise 9 - Validate what the client sends
+// Improve the endpoint from Exercise 8 (do not create a new one).
+// BEFORE creating the bowl:
+//   if Location is empty   -> 400 Bad Request, "Location is required."
+//   if CapacityMl <= 0     -> 400 Bad Request, "Capacity must be positive."
+//   if a bowl with that location already exists (ignore upper/lower case)
+//                          -> 409 Conflict, "Bowl already exists."
+// Test: requests "9a", "9b" and "9c" in the .http file
+// Expected: 400, 400 and 409. The list must still have the same bowls.
+// ---------------------------------------------------------------------
+
+
+
+// ---------------------------------------------------------------------
+// Exercise 10 - PUT: fill a bowl
+// Create a PUT endpoint at "/bowls/{location}/fill" that also receives
+// an int ml from the query string.
+//   if the bowl does not exist -> 404 Not Found
+//   if ml <= 0                 -> 400 Bad Request, "Amount must be positive."
+//   otherwise fill it          -> 200 OK with the updated bowl
+// Test: requests "10a", "10b" and "10c" in the .http file
+// Expected: 10a -> 200 OK (after a restart)
+// {"location":"Kitchen","capacityMl":2000,"currentMl":800,"levelPercent":40,"needsRefill":false}
+//           10b -> 404          10c -> 400
+// ---------------------------------------------------------------------
+
+
+
+// ---------------------------------------------------------------------
+// Bonus - DELETE: remove a bowl
+// Create a DELETE endpoint at "/bowls/{location}".
+//   if it does not exist -> 404 Not Found
+//   otherwise remove it  -> 204 No Content
+// Test: request "11" in the .http file. Send it TWICE.
+// Expected: 204 the first time, 404 the second time. Why?
+// ---------------------------------------------------------------------
+
+
+
 app.Run();
 
 internal record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
