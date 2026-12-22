@@ -1,3 +1,5 @@
+using Lesson06_FirstApi;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -104,6 +106,17 @@ app.MapGet("/add", (int a, int b) => a + b);
 // Notice: you never wrote JSON. Which properties appear? Why those?
 // ---------------------------------------------------------------------
 
+app.MapGet("/bowl", () =>
+{
+    WaterBowl kitchen = new WaterBowl("Kitchen", 2000);
+    kitchen.Fill(300);
+    return kitchen;
+});
+
+// All the public properties with a getter appear, because I return the whole
+// object and ASP.NET reads them to build the JSON. CurrentMl appears too: only
+// its setter is private. Methods (Fill, Drink) and private fields do not appear.
+
 
 
 // ---------------------------------------------------------------------
@@ -117,6 +130,21 @@ app.MapGet("/add", (int a, int b) => a + b);
 // Expected output: a JSON array with the 3 bowls, in that order.
 // ---------------------------------------------------------------------
 
+List<WaterBowl> bowls = new List<WaterBowl>();
+
+WaterBowl kitchen = new WaterBowl("Kitchen", 2000);
+kitchen.Fill(300);
+bowls.Add(kitchen);
+
+WaterBowl garden = new WaterBowl("Garden", 3000);
+garden.Fill(2400);
+bowls.Add(garden);
+
+WaterBowl garage = new WaterBowl("Garage", 1000);
+garage.Fill(200);
+bowls.Add(garage);
+
+app.MapGet("/bowls",() => bowls);
 
 
 // ---------------------------------------------------------------------
@@ -126,6 +154,8 @@ app.MapGet("/add", (int a, int b) => a + b);
 // Test: https://localhost:7152/bowls/refill
 // Expected output: a JSON array with Kitchen and Garage only.
 // ---------------------------------------------------------------------
+
+app.MapGet("/bowls/refill",() => bowls.Where(b => b.NeedsRefill));
 
 
 
@@ -142,6 +172,24 @@ app.MapGet("/add", (int a, int b) => a + b);
 // Expected: a 404 page (in Firefox: Network tab or "Cabeceras" shows 404)
 // Bonus: make /bowls/garden (lowercase) also work.
 // ---------------------------------------------------------------------
+
+
+app.MapGet("/bowls/{location}", (string location) =>
+{
+    WaterBowl? bowl = bowls.FirstOrDefault(b => b.Location.ToLower() == location.ToLower()); 
+
+    if (bowl == null)
+    {
+        return Results.NotFound();
+    }
+    else
+    {
+        return Results.Ok(bowl);
+    }
+});
+
+// /bowls/refill matches both routes, but ASP.NET picks the most specific one:
+// the fixed text "refill" wins over the {location} placeholder.
 
 
 
