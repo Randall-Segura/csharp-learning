@@ -1,4 +1,5 @@
 using Lesson06_FirstApi;
+using Microsoft.AspNetCore.Components.Routing;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -251,6 +252,7 @@ app.MapPost("/bowls",(CreateBowlRequest request) =>
 // Expected: 400, 400 and 409. The list must still have the same bowls.
 // ---------------------------------------------------------------------
 
+//This exercise was solved in exercise 8..!
 
 
 // ---------------------------------------------------------------------
@@ -267,6 +269,28 @@ app.MapPost("/bowls",(CreateBowlRequest request) =>
 // ---------------------------------------------------------------------
 
 
+app.MapPut("/bowls/{location}/fill", (string location, int ml) =>
+{
+    WaterBowl? bowl = bowls.FirstOrDefault(b => b.Location.ToLower() == location.ToLower());
+
+    if (bowl == null)
+    {
+        return Results.NotFound("Bowl not found.");
+    }
+    else if (ml <= 0)
+    {
+        return Results.BadRequest("Amount must be positive.");
+    }
+    else
+    {
+        bowl.Fill(ml);
+        return Results.Ok(bowl);
+    }
+
+
+});
+
+
 
 // ---------------------------------------------------------------------
 // Bonus - DELETE: remove a bowl
@@ -276,6 +300,8 @@ app.MapPost("/bowls",(CreateBowlRequest request) =>
 // Test: request "11" in the .http file. Send it TWICE.
 // Expected: 204 the first time, 404 the second time. Why?
 // ---------------------------------------------------------------------
+
+
 
 
 
