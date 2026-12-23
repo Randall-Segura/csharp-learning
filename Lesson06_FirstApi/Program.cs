@@ -301,7 +301,97 @@ app.MapPut("/bowls/{location}/fill", (string location, int ml) =>
 // Expected: 204 the first time, 404 the second time. Why?
 // ---------------------------------------------------------------------
 
+app.MapDelete("/bowls/{location}", (string location) =>
+{
+    WaterBowl? bowl = bowls.FirstOrDefault(b => b.Location.ToLower() == location.ToLower());
 
+    if (bowl == null)
+    {
+        return Results.NotFound("Bowl not found.");
+    }
+    else
+    {
+        bowls.Remove(bowl);
+        return Results.NoContent();
+    }
+
+});
+
+
+// The first call finds the bowl, removes it and returns 204 No Content.
+// The second call returns 404 Not Found because the bowl no longer exists.
+
+
+
+// =====================================================================
+// REVIEW - GET, POST, PUT and DELETE from memory
+// Same ideas, new data: dogs instead of bowls.
+// Rule: try each one WITHOUT looking at the exercises above.
+// Write your own requests in the "MY REQUESTS" section of the .http file.
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+// Review 1 - GET all
+// Create a class Dog (Dog.cs) with:
+//   Name (string) and WeightKg (int), both with private set
+//   a constructor that receives both values
+//   a method UpdateWeight(int kg) that changes WeightKg
+// Create a list "dogs" here with: Luna 12 kg, Max 25 kg.
+// Create a GET endpoint at "/dogs" that returns all of them.
+// Expected: 200
+// [{"name":"Luna","weightKg":12},{"name":"Max","weightKg":25}]
+// ---------------------------------------------------------------------
+
+
+
+// ---------------------------------------------------------------------
+// Review 2 - GET one
+// Create a GET endpoint at "/dogs/{name}" (ignore upper/lower case).
+//   if the dog does not exist -> 404, "Dog not found."
+//   otherwise                 -> 200 with the dog
+// Expected: /dogs/luna -> 200 {"name":"Luna","weightKg":12}
+//           /dogs/rex  -> 404
+// ---------------------------------------------------------------------
+
+
+
+// ---------------------------------------------------------------------
+// Review 3 - POST
+// Create a record CreateDogRequest (CreateDogRequest.cs) with Name and WeightKg.
+// Create a POST endpoint at "/dogs":
+//   if Name is empty          -> 400, "Name is required."
+//   if WeightKg <= 0          -> 400, "Weight must be positive."
+//   if the dog already exists -> 409, "Dog already exists."
+//   otherwise                 -> 201 with the new dog
+// Expected: Rocky, 8 -> 201 {"name":"Rocky","weightKg":8}
+//           LUNA, 10 -> 409          Toby, 0 -> 400
+// ---------------------------------------------------------------------
+
+
+
+// ---------------------------------------------------------------------
+// Review 4 - PUT
+// Create a PUT endpoint at "/dogs/{name}/weight" that also receives
+// an int kg from the query string.
+//   if the dog does not exist -> 404, "Dog not found."
+//   if kg <= 0                -> 400, "Weight must be positive."
+//   otherwise update it       -> 200 with the dog
+// Expected: Luna, kg=14 -> 200 {"name":"Luna","weightKg":14}
+//           rex, kg=14  -> 404          Luna, kg=0 -> 400
+// Send the first one TWICE. Does the result change?
+// Compare it with sending /bowls/Kitchen/fill twice. Write the answer here:
+// ---------------------------------------------------------------------
+
+
+
+// ---------------------------------------------------------------------
+// Review 5 - DELETE
+// Create a DELETE endpoint at "/dogs/{name}".
+//   if the dog does not exist -> 404, "Dog not found."
+//   otherwise remove it       -> 204
+// Expected: Max -> 204          Max again -> 404
+// ---------------------------------------------------------------------
 
 
 
