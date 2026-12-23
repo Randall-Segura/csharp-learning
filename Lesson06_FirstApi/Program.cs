@@ -216,6 +216,18 @@ app.MapGet("/bowls/{location}", (string location) =>
 
 app.MapPost("/bowls",(CreateBowlRequest request) =>
 {
+    if (string.IsNullOrWhiteSpace(request.Location))
+    {
+        return Results.BadRequest("Location is required.");
+    }
+    else if (request.CapacityMl <= 0)
+    {
+        return Results.BadRequest("Capacity must be positive.");
+    }
+    else if (bowls.Any(b => b.Location.ToLower() == request.Location.ToLower())){
+        return Results.Conflict("Bowl already exists.");
+    }
+
     WaterBowl bowl = new WaterBowl(request.Location, request.CapacityMl);
     bowls.Add(bowl);
     return Results.Created($"/bowls/{bowl.Location}",bowl);
