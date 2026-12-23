@@ -343,6 +343,16 @@ app.MapDelete("/bowls/{location}", (string location) =>
 // [{"name":"Luna","weightKg":12},{"name":"Max","weightKg":25}]
 // ---------------------------------------------------------------------
 
+List<Dog> dogs = new List<Dog>();
+
+Dog luna = new Dog("Luna", 12);
+Dog max = new Dog("Max", 25);
+
+dogs.Add(luna);
+dogs.Add(max);
+
+app.MapGet("/dogs", () => dogs);
+
 
 
 // ---------------------------------------------------------------------
@@ -353,6 +363,21 @@ app.MapDelete("/bowls/{location}", (string location) =>
 // Expected: /dogs/luna -> 200 {"name":"Luna","weightKg":12}
 //           /dogs/rex  -> 404
 // ---------------------------------------------------------------------
+
+app.MapGet("/dogs/{name}", (string name) =>
+{
+    Dog? dog = dogs.FirstOrDefault(d => d.Name.ToLower() == name.ToLower());
+
+    if (dog == null)
+    {
+        return Results.NotFound("Dog not found.");
+    }
+    else
+    {
+        return Results.Ok(dog);
+    }
+
+});
 
 
 
@@ -367,6 +392,28 @@ app.MapDelete("/bowls/{location}", (string location) =>
 // Expected: Rocky, 8 -> 201 {"name":"Rocky","weightKg":8}
 //           LUNA, 10 -> 409          Toby, 0 -> 400
 // ---------------------------------------------------------------------
+
+app.MapPost("/dogs", (CreateDogRequest request) =>
+{
+    if (string.IsNullOrWhiteSpace(request.Name))
+    {
+        return Results.BadRequest("Name is required.");
+    }
+    else if (request.WeightKg <= 0)
+    {
+        return Results.BadRequest("Weight must be positive.");
+    }
+    else if (dogs.Any(d => d.Name.ToLower() == request.Name.ToLower()))
+    {
+        return Results.Conflict("Dog already exists.");
+    }
+    else
+    {
+        Dog dog = new Dog(request.Name, request.WeightKg);
+        dogs.Add(dog);
+        return Results.Created($"/dogs/{dog.Name}",dog);
+    }
+});
 
 
 
