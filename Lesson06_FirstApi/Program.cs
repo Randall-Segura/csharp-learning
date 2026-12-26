@@ -432,6 +432,30 @@ app.MapPost("/dogs", (CreateDogRequest request) =>
 
 
 
+app.MapPut("/dogs/{name}/weight", (string name, int kg) =>
+{
+    Dog? dog = dogs.FirstOrDefault(d => d.Name.ToLower() == name.ToLower());
+    if (dog == null)
+    {
+        return Results.NotFound("Dog not found.");
+    }
+    else if ( kg <= 0)
+    {
+        return Results.BadRequest("Weight must be positive.");
+    }
+    else
+    {
+        dog.UpdateWeight(kg);
+        return Results.Ok(dog);
+    }
+
+});
+
+// The result does not change: UpdateWeight replaces the value (idempotent).
+// Fill adds water to the current amount, so sending it twice changes the result.
+
+
+
 // ---------------------------------------------------------------------
 // Review 5 - DELETE
 // Create a DELETE endpoint at "/dogs/{name}".

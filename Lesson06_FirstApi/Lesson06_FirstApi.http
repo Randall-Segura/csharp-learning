@@ -69,3 +69,9 @@ Content-Type: application/json
   "location" : "balcony",
   "capacityMl" : 800
 }
+
+
+### Put review 4
+PUT {{Lesson06_FirstApi_HostAddress}}/dogs/Luna/weight?kg=14
+
+
