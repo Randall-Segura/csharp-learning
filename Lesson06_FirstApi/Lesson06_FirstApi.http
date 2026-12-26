@@ -74,4 +74,8 @@ Content-Type: application/json
 ### Put review 4
 PUT {{Lesson06_FirstApi_HostAddress}}/dogs/Luna/weight?kg=14
 
+### Delete review
+
+DELETE {{Lesson06_FirstApi_HostAddress}}/dogs/Luna
+
 

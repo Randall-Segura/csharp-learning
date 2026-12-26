@@ -464,6 +464,21 @@ app.MapPut("/dogs/{name}/weight", (string name, int kg) =>
 // Expected: Max -> 204          Max again -> 404
 // ---------------------------------------------------------------------
 
+app.MapDelete("/dogs/{name}", (string name) =>
+{
+    Dog? dog = dogs.FirstOrDefault(d => d.Name.ToLower() == name.ToLower());
+
+    if (dog == null)
+    {
+        return Results.NotFound("Dog not found.");
+    }
+    else
+    {
+        dogs.Remove(dog);
+        return Results.NoContent();
+    }
+});
+
 
 
 app.Run();
