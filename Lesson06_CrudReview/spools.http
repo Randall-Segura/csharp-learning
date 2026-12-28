@@ -1,0 +1,103 @@
+﻿@host = https://localhost:7142
+
+
+### Get spools
+GET {{host}}/spools
+
+### Get specific color BLACK
+GET {{host}}/spools/black
+
+### Get specific color PURPLE
+GET {{host}}/spools/purple
+
+
+### Post Color Blue 201
+POST {{host}}/spools
+Content-Type: application/json
+
+{
+  "Color": "Blue",
+  "Material": "PLA",
+  "GramsLeft": 1000
+}
+
+### Post no Color 400
+POST {{host}}/spools
+Content-Type: application/json
+
+{
+  "Color": "",
+  "Material": "PLA",
+  "GramsLeft": 500
+}
+
+### Post no Material 400
+POST {{host}}/spools
+Content-Type: application/json
+
+{
+  "Color": "Red",
+  "Material": "",
+  "GramsLeft": 500
+}
+
+### Post grams 0 400
+POST {{host}}/spools
+Content-Type: application/json
+
+{
+  "Color": "Red",
+  "Material": "PLA",
+  "GramsLeft": 0
+}
+
+### Post grams 1001
+POST {{host}}/spools
+Content-Type: application/json
+
+{
+  "Color": "Red",
+  "Material": "PLA",
+  "GramsLeft": 1001
+}
+
+### Post Color exists 409
+POST {{host}}/spools
+Content-Type: application/json
+
+{
+  "Color": "BLACK",
+  "Material": "PLA",
+  "GramsLeft": 500
+}
+
+### Put 200
+PUT {{host}}/spools/Orange/use?grams=350
+
+### Put 409
+PUT {{host}}/spools/Orange/use?grams=151
+
+
+### Put 200
+PUT {{host}}/spools/Orange/use?grams=150
+
+
+### Delete white 204 first time, 404 second time
+DELETE {{host}}/spools/White
+
+
+### Get low spools
+GET {{host}}/spools/low
+
+
+### Get Bonus all of them
+
+GET {{host}}/spools
+
+### Get Bonus PLA
+GET {{host}}/spools?material=pla
+
+### Get Bonus ABS
+GET {{host}}/spools?material=abs
+
+
