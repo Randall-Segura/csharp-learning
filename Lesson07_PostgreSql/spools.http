@@ -1,0 +1,7 @@
+﻿@host = https://localhost:7245
+
+
+### Get Exercise 3
+GET {{host}}/spools
+
+

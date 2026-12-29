@@ -21,6 +21,7 @@ var app = builder.Build();
 // 200 []
 // ---------------------------------------------------------------------
 
+app.MapGet("/spools", (FilamentDb db) => Results.Ok(db.Spools.ToList()));
 
 
 // ---------------------------------------------------------------------
@@ -39,6 +40,20 @@ var app = builder.Build();
 // BLACK PLA 500   -> 409
 // ---------------------------------------------------------------------
 
+app.MapPost("/spools", (CreateSpoolRequest request, FilamentDb db) =>
+{
+    if (string.IsNullOrWhiteSpace(request.Color))
+    {
+        return Results.BadRequest("Color is required.");
+    }
+    else if (string.IsNullOrWhiteSpace(request.Material)){
+        return Results.BadRequest("Material is required.");
+    }
+    else if (request.GramsLeft < 1 || request.GramsLeft > 1000)
+    {
+        return Results.BadRequest("Grams must be between 1 and 1000.");
+    }
+});
 
 
 // ---------------------------------------------------------------------
