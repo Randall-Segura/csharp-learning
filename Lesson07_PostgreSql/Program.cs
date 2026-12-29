@@ -1,0 +1,85 @@
+using Lesson07_PostgreSql;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<FilamentDb>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
+var app = builder.Build();
+
+// =====================================================================
+// LESSON 07 - CRUD with PostgreSQL
+// Same API as the CRUD review, but the data lives in the Spools table.
+// There is no List<FilamentSpool> anymore.
+// Exercises 1 and 2 (FilamentSpool and FilamentDb) are already done.
+// =====================================================================
+
+// ---------------------------------------------------------------------
+// Exercise 3 - GET all
+// GET /spools returns every spool in the table.
+// Hint: the endpoint receives a new parameter, (FilamentDb db).
+// Expected the first time (the table is empty):
+// 200 []
+// ---------------------------------------------------------------------
+
+
+
+// ---------------------------------------------------------------------
+// Exercise 4 - POST
+// POST /spools creates a spool. Same rules as yesterday:
+//   the color is empty                -> 400 "Color is required."
+//   the material is empty             -> 400 "Material is required."
+//   the grams are not from 1 to 1000  -> 400 "Grams must be between 1 and 1000."
+//   the color exists (ignore case)    -> 409 "Spool already exists."
+//   everything is fine                -> 201 with the spool
+// Remember: nothing is stored until you save the changes.
+// Expected:
+// Black PLA 800   -> 201 {"id":1,"color":"Black","material":"PLA","gramsLeft":800,"isLow":false}
+// White PLA 150   -> 201, isLow is true
+// Orange PETG 500 -> 201
+// BLACK PLA 500   -> 409
+// ---------------------------------------------------------------------
+
+
+
+// ---------------------------------------------------------------------
+// Exercise 5 - The real test
+// Stop the API, start it again and send GET /spools.
+// Question: what happened to the spools? What happened yesterday, with
+// the list, when you restarted the API?
+// Answer:
+// ---------------------------------------------------------------------
+
+
+
+// ---------------------------------------------------------------------
+// Exercise 6 - GET one
+// GET /spools/{color}, ignore upper and lower case.
+// Expected:
+// /spools/black  -> 200 with the Black spool
+// /spools/purple -> 404 "Spool not found."
+// ---------------------------------------------------------------------
+
+
+
+// ---------------------------------------------------------------------
+// Exercise 7 - PUT
+// PUT /spools/{color}/use?grams=100 subtracts the grams.
+// Same rules as yesterday: 404, 400, 409 "Not enough filament." and 200.
+// Expected:
+// Orange 350 -> 200, gramsLeft is 150 and isLow is true
+// Orange 151 -> 409
+// Then restart the API: Orange must still have 150.
+// ---------------------------------------------------------------------
+
+
+
+// ---------------------------------------------------------------------
+// Exercise 8 - DELETE
+// DELETE /spools/{color}
+// Expected:
+// White -> 204 the first time, 404 the second time
+// ---------------------------------------------------------------------
+
+
+
+app.Run();

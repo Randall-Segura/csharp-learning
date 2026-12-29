@@ -6,4 +6,5 @@
   <Project Path="Lesson05_CollectionsAndLinq/Lesson05_CollectionsAndLinq.csproj" Id="27240ecc-b26a-45d2-ad35-d87039103805" />
   <Project Path="Lesson06_CrudReview/Lesson06_CrudReview.csproj" Id="c3b80f14-cead-442e-abaf-45aa2cfbeef0" />
   <Project Path="Lesson06_FirstApi/Lesson06_FirstApi.csproj" Id="8e7ce000-b41d-4e94-8247-2a1708a64b39" />
+  <Project Path="Lesson07_PostgreSql/Lesson07_PostgreSql.csproj" Id="b643ec7c-a985-40c7-9b3b-3fd334c5c33d" />
 </Solution>
