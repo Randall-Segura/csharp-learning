@@ -1,0 +1,42 @@
+﻿@host = https://localhost:7142
+
+
+### Post 201
+POST {{host}}/jobs
+Content-Type: application/json
+
+{
+  "Name": "Logo",
+  "Minutes": 90
+}
+
+
+### Post 409
+POST {{host}}/jobs
+Content-Type: application/json
+
+{
+  "Name": "Logo",
+  "Minutes": 30
+}
+
+
+### Post 400
+POST {{host}}/jobs
+Content-Type: application/json
+
+{
+  "Name": "",
+  "Minutes": 30
+}
+
+
+### Post 400
+POST {{host}}/jobs
+Content-Type: application/json
+
+{
+  "Name": "Box",
+  "Minutes": 0
+}
+

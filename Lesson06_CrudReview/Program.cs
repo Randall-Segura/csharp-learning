@@ -238,4 +238,49 @@ app.MapGet("/spools/low", () =>
 
 
 
+// ---------------------------------------------------------------------
+// Warm-up (Dec 29) - POST from memory
+// Class PrintJob: Name (string) and Minutes (int), both set in the
+// constructor and never changed after that.
+// Create an empty list called jobs, and a record CreateJobRequest.
+//
+// POST /jobs creates a print job:
+//   the name is empty             -> 400 "Name is required."
+//   minutes is 0 or less          -> 400 "Minutes must be positive."
+//   the name exists (ignore case) -> 409 "Job already exists."
+//   everything is fine            -> 201 with the job
+// Expected:
+// Logo 90        -> 201 {"name":"Logo","minutes":90}
+// LOGO 30        -> 409 "Job already exists."
+// (empty) 30     -> 400 "Name is required."
+// Box 0          -> 400 "Minutes must be positive."
+// ---------------------------------------------------------------------
+
+
+List<PrintJob> printJobs = new List<PrintJob>();
+app.MapPost("/jobs", (CreateJobRequest request) =>
+{
+    if (string.IsNullOrWhiteSpace(request.Name))
+    {
+        return Results.BadRequest("Name is required.");
+
+    }
+    else if (request.Minutes <= 0)
+    {
+        return Results.BadRequest("Minutes must be positive.");
+    }
+    else if (printJobs.Any(p => p.Name.ToLower() == request.Name.ToLower())){
+        return Results.Conflict("Job already exists.");
+    }
+    else
+    {
+        PrintJob job = new PrintJob(request.Name, request.Minutes);
+        printJobs.Add(job);
+        return Results.Created($"/jobs/{job.Name}",job);
+    }
+
+});
+
+
+
 app.Run();
