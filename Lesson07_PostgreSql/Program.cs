@@ -113,6 +113,32 @@ app.MapGet("/spools/{color}",(FilamentDb db, string color) =>
 // Then restart the API: Orange must still have 150.
 // ---------------------------------------------------------------------
 
+app.MapPut("/spools/{color}/use", (FilamentDb db, string color, int grams) =>
+{
+    FilamentSpool? spool = db.Spools.FirstOrDefault(f => f.Color.ToLower() == color.ToLower());
+
+    if (spool == null)
+    {
+        return Results.NotFound("Spool not found.");
+    }
+    else if (grams <= 0)
+    {
+        return Results.BadRequest("Grams must be positive.");
+    }
+    else if (grams > spool.GramsLeft)
+    {
+        return Results.Conflict("Not enough filament.");
+
+    }
+    else
+    {
+        spool.UseFilament(grams);
+        db.SaveChanges();
+        return Results.Ok(spool);
+    }
+
+});
+
 
 
 // ---------------------------------------------------------------------

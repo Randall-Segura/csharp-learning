@@ -46,6 +46,16 @@ Content-Type: application/json
 }
 
 
-### Get Exercise 5
+### Get Exercise 6
 GET {{host}}/spools/black
 
+
+### Get Exercise 6
+GET {{host}}/spools/purple
+
+
+### Put Exercise 7
+PUT {{host}}/spools/Orange/use?grams=350
+
+### Put Exercise 7
+PUT {{host}}/spools/Orange/use?grams=151
