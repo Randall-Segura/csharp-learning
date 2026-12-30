@@ -149,5 +149,23 @@ app.MapPut("/spools/{color}/use", (FilamentDb db, string color, int grams) =>
 // ---------------------------------------------------------------------
 
 
+app.MapDelete("/spools/{color}", (FilamentDb db, string color) =>
+{
+    FilamentSpool? spool = db.Spools.FirstOrDefault(f => f.Color.ToLower() == color.ToLower());
+
+    if (spool == null)
+    {
+        return Results.NotFound("Spool not found.");
+    }
+    else
+    {
+        db.Spools.Remove(spool);
+        db.SaveChanges();
+        return Results.NoContent();
+    }
+
+});
+
+
 
 app.Run();
