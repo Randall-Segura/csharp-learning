@@ -87,6 +87,20 @@ app.MapPost("/spools", (CreateSpoolRequest request, FilamentDb db) =>
 // /spools/purple -> 404 "Spool not found."
 // ---------------------------------------------------------------------
 
+app.MapGet("/spools/{color}",(FilamentDb db, string color) =>
+{
+    FilamentSpool? spool = db.Spools.FirstOrDefault(f => f.Color.ToLower() == color.ToLower());
+
+    if (spool == null)
+    {
+        return Results.NotFound("Spool not found.");
+    }
+    else
+    {
+        return Results.Ok(spool);
+    }
+});
+
 
 
 // ---------------------------------------------------------------------
