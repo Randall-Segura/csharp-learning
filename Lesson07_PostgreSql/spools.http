@@ -5,3 +5,43 @@
 GET {{host}}/spools
 
 
+### Post Exercise 4 201
+POST {{host}}/spools
+Content-Type: application/json
+
+{
+  "Color": "Black",
+  "Material": "PLA",
+  "GramsLeft": 800
+}
+
+### Post Exercise 4 201
+POST {{host}}/spools
+Content-Type: application/json
+
+{
+  "Color": "White",
+  "Material": "PLA",
+  "GramsLeft": 150
+}
+
+### Post Exercise 4 201
+POST {{host}}/spools
+Content-Type: application/json
+
+{
+  "Color": "Orange",
+  "Material": "PETG",
+  "GramsLeft": 500
+}
+
+### Post Exercise 4 409
+POST {{host}}/spools
+Content-Type: application/json
+
+{
+  "Color": "BLACK",
+  "Material": "PLA",
+  "GramsLeft": 500
+}
+

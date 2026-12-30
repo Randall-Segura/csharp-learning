@@ -46,12 +46,23 @@ app.MapPost("/spools", (CreateSpoolRequest request, FilamentDb db) =>
     {
         return Results.BadRequest("Color is required.");
     }
-    else if (string.IsNullOrWhiteSpace(request.Material)){
+    else if (string.IsNullOrWhiteSpace(request.Material))
+    {
         return Results.BadRequest("Material is required.");
     }
     else if (request.GramsLeft < 1 || request.GramsLeft > 1000)
     {
         return Results.BadRequest("Grams must be between 1 and 1000.");
+    }
+    else if (db.Spools.Any(f => f.Color.ToLower() == request.Color.ToLower())){
+        return Results.Conflict("Spool already exists.");
+    }
+    else
+    {
+        FilamentSpool spool = new FilamentSpool(request.Color, request.Material, request.GramsLeft);
+        db.Spools.Add(spool);
+        db.SaveChanges();
+        return Results.Created($"/spools/{spool.Color}",spool);
     }
 });
 
@@ -64,7 +75,9 @@ app.MapPost("/spools", (CreateSpoolRequest request, FilamentDb db) =>
 // Answer:
 // ---------------------------------------------------------------------
 
-
+// Answer: The spools are still there because they are stored in the
+// database. Yesterday they disappeared because the list lived in memory,
+// and memory is cleared when the API stops.
 
 // ---------------------------------------------------------------------
 // Exercise 6 - GET one
