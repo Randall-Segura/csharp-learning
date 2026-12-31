@@ -186,6 +186,7 @@ app.MapDelete("/spools/{color}", (FilamentDb db, string color) =>
 // ---------------------------------------------------------------------
 
 
+
 // ---------------------------------------------------------------------
 // Exercise 10 - POST
 // POST /jobs saves a print job AND subtracts its grams from the spool.
@@ -198,6 +199,36 @@ app.MapDelete("/spools/{color}", (FilamentDb db, string color) =>
 // more grams than the spool has  -> 409 "Not enough filament." (nothing changes)
 // ---------------------------------------------------------------------
 
+app.MapPost("/jobs", (FilamentDb db, CreateJobRequest request) =>
+{
+    FilamentSpool? spool = db.Spools.FirstOrDefault(s => s.Id == request.SpoolId);
+
+    if (string.IsNullOrWhiteSpace(request.Name))
+    {
+        return Results.BadRequest("Name is required.");
+    }
+    else if (request.GramsUsed <= 0)
+    {
+        return Results.BadRequest("Grams must be positive.");
+    }
+    else if (spool == null)
+    {
+        return Results.NotFound("Spool not found.");
+    }
+    else if (request.GramsUsed > spool.GramsLeft)
+    {
+        return Results.Conflict("Not enough filament.");
+    }
+    else
+    {
+        PrintJob job = new PrintJob(request.Name, request.GramsUsed, request.SpoolId);
+        db.Jobs.Add(job);
+        spool.UseFilament(request.GramsUsed);
+        db.SaveChanges();
+        return Results.Created($"/jobs/{job.Id}", job);
+    }
+
+});
 
 // ---------------------------------------------------------------------
 // Exercise 11 - GET

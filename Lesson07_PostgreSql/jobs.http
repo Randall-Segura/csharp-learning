@@ -1,0 +1,58 @@
+﻿@host = https://localhost:7245
+
+### Get spools test 1
+GET {{host}}/spools
+
+### Post jobs test 2
+POST {{host}}/jobs
+Content-Type: application/json
+
+{
+  "Name": "Logo Coseli",
+  "GramsUsed": 50,
+  "SpoolId": 1
+}
+
+### Get spools test 3
+GET {{host}}/spools
+
+### Post jobs test 4
+POST {{host}}/jobs
+Content-Type: application/json
+
+{
+  "Name": "",
+  "GramsUsed": 50,
+  "SpoolId": 1
+}
+
+### Post jobs test 5
+POST {{host}}/jobs
+Content-Type: application/json
+
+{
+  "Name": "Logo Coseli",
+  "GramsUsed": 0,
+  "SpoolId": 1
+}
+
+### Post jobs test 6
+POST {{host}}/jobs
+Content-Type: application/json
+
+{
+  "Name": "Logo Coseli",
+  "GramsUsed": 50,
+  "SpoolId": 99
+}
+
+### Post jobs test 7
+POST {{host}}/jobs
+Content-Type: application/json
+
+{
+  "Name": "Logo Coseli",
+  "GramsUsed": 1001,
+  "SpoolId": 1
+}
+
