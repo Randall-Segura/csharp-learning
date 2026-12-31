@@ -168,4 +168,86 @@ app.MapDelete("/spools/{color}", (FilamentDb db, string color) =>
 
 
 
+// ---------------------------------------------------------------------
+// PART 2 - RELATIONSHIPS: one spool has many print jobs
+// ---------------------------------------------------------------------
+// Exercise 9 - The PrintJob class and its table
+// Create the class PrintJob in its own file:
+//   Id          int, private set
+//   Name        string, private set
+//   GramsUsed   int, private set
+//   SpoolId     int, private set             (which spool was used)
+//   Spool       FilamentSpool?, private set  (the spool itself)
+//   a constructor that receives name, gramsUsed and spoolId
+// Add a DbSet<PrintJob> called Jobs to FilamentDb.
+// Create a migration called AddPrintJobs and update the database.
+// Expected:
+// the table Jobs exists and the migration has a ForeignKey to Spools
+// ---------------------------------------------------------------------
+
+
+
+// ---------------------------------------------------------------------
+// Exercise 10 - POST
+// POST /jobs saves a print job AND subtracts its grams from the spool.
+// The body has name, gramsUsed and spoolId.
+// Expected:
+// valid job                      -> 201 with the job (the spool has less filament now)
+// empty name                     -> 400 "Name is required."
+// gramsUsed is 0 or less         -> 400 "Grams must be positive."
+// spoolId does not exist         -> 404 "Spool not found."
+// more grams than the spool has  -> 409 "Not enough filament." (nothing changes)
+// ---------------------------------------------------------------------
+
+app.MapPost("/jobs", (FilamentDb db, CreateJobRequest request) =>
+{
+    FilamentSpool? spool = db.Spools.FirstOrDefault(s => s.Id == request.SpoolId);
+
+    if (string.IsNullOrWhiteSpace(request.Name))
+    {
+        return Results.BadRequest("Name is required.");
+    }
+    else if (request.GramsUsed <= 0)
+    {
+        return Results.BadRequest("Grams must be positive.");
+    }
+    else if (spool == null)
+    {
+        return Results.NotFound("Spool not found.");
+    }
+    else if (request.GramsUsed > spool.GramsLeft)
+    {
+        return Results.Conflict("Not enough filament.");
+    }
+    else
+    {
+        PrintJob job = new PrintJob(request.Name, request.GramsUsed, request.SpoolId);
+        db.Jobs.Add(job);
+        spool.UseFilament(request.GramsUsed);
+        db.SaveChanges();
+        return Results.Created($"/jobs/{job.Id}", job);
+    }
+
+});
+
+// ---------------------------------------------------------------------
+// Exercise 11 - GET
+// GET /jobs returns all the jobs, each one with its spool.
+// First try it with only ToList() and look at "spool" in the JSON.
+// Expected:
+// only ToList()  -> "spool": null
+// final version  -> "spool": { "id": 1, "color": "White", ... }
+// ---------------------------------------------------------------------
+
+
+// ---------------------------------------------------------------------
+// Exercise 12 - GET
+// GET /spools/{color}/jobs returns only the jobs of that spool.
+// Expected:
+// a spool with jobs     -> 200 with its jobs
+// a spool without jobs  -> 200 with []
+// purple                -> 404 "Spool not found."
+// ---------------------------------------------------------------------
+
+
 app.Run();

@@ -11,5 +11,6 @@ namespace Lesson07_PostgreSql
         }
 
         public DbSet<FilamentSpool> Spools { get; set; }
+        public DbSet<PrintJob> Jobs { get; set; }
     }
 }
