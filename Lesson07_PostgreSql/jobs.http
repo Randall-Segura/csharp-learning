@@ -56,3 +56,6 @@ Content-Type: application/json
   "SpoolId": 1
 }
 
+### Get jobs exercise 11
+GET {{host}}/jobs
+
