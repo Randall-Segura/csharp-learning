@@ -240,6 +240,9 @@ app.MapPost("/jobs", (FilamentDb db, CreateJobRequest request) =>
 // ---------------------------------------------------------------------
 
 
+app.MapGet("/jobs", (FilamentDb db) => Results.Ok(db.Jobs.Include(j => j.Spool).ToList()));
+
+
 // ---------------------------------------------------------------------
 // Exercise 12 - GET
 // GET /spools/{color}/jobs returns only the jobs of that spool.
